@@ -13,6 +13,7 @@ export const question = 'Which eligible event would you like to start with?';
 export const activity = {
   save: 'Saved a starting choice on a workshop event card.',
   rate: 'Rated a suggestion on a workshop event card.',
+  suggest: 'Asked for a suggestion on a workshop event card.',
 };
 
 export function eligibleOptions(options) {
@@ -22,7 +23,7 @@ export function eligibleOptions(options) {
 export function saveChoice(project, choice) {
   // Tuesday: keep the validated option ID (or the empty string) in this
   // learner's feature. The service writes that user's project to the database.
-  throw new Error('Saving this card is your Tuesday exercise.');
+  project.choice = choice;
 }
 
 export function recordVote(project, offer, reward) {
