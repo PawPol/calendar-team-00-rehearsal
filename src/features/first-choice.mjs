@@ -1,5 +1,5 @@
 // This is one student's feature. Edit this file on your personal branch.
-import {rank} from '../bandit.mjs';
+import {observe, rank} from '../bandit.mjs';
 
 // Monday: adapt this title and question for someone making a first plan.
 // Both are visible in the app's workshop section. Ask your partner what they mean.
@@ -29,11 +29,11 @@ export function saveChoice(project, choice) {
 export function recordVote(project, offer, reward) {
   // Wednesday: use observe from bandit.mjs to credit the frozen option
   // under its displayed decision ID. Correcting a rating must count once.
-  throw new Error('Rating this card is your Wednesday exercise.');
+  observe(project.observations, offer.decisionId, offer.arm, reward);
 }
 
 // Wednesday: a scoring weight this card owns. Your saved starting choice gets this bonus.
-const SAVED_CHOICE_BONUS = 0.25;
+const SAVED_CHOICE_BONUS = 5;
 
 export function scoreChoices(eligible, project) {
   const options = eligible.map(option => ({
@@ -41,5 +41,5 @@ export function scoreChoices(eligible, project) {
     prior: (option.prior ?? 0) + (option.id === project.choice ? SAVED_CHOICE_BONUS : 0),
   }));
   // Wednesday: replace the empty history with this personal card's ratings.
-  return rank(options, {});
+  return rank(options, project.observations);
 }
